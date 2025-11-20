@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="5f5c907420c24b758714b6bfb55727ff" Name="Diagram1" ZoomLevel="74">
+        <EntityTypeShape EntityType="NewTehModel.Material_" Width="1.5" PointX="3" PointY="3.875" />
+        <EntityTypeShape EntityType="NewTehModel.MaterialType_" Width="1.5" PointX="0.75" PointY="3.875" />
+        <EntityTypeShape EntityType="NewTehModel.OfferedProducts" Width="1.5" PointX="7.5" PointY="3.625" />
+        <EntityTypeShape EntityType="NewTehModel.Partner_" Width="1.5" PointX="3" PointY="7.25" />
+        <EntityTypeShape EntityType="NewTehModel.PartnerProductsRequest_" Width="1.5" PointX="5.25" PointY="7.875" />
+        <EntityTypeShape EntityType="NewTehModel.Product_" Width="1.5" PointX="5.25" PointY="3.375" />
+        <EntityTypeShape EntityType="NewTehModel.ProductsRequestComposition" Width="1.5" PointX="7.5" PointY="0.75" />
+        <EntityTypeShape EntityType="NewTehModel.ProductType_" Width="1.5" PointX="3" PointY="0.875" />
+        <EntityTypeShape EntityType="NewTehModel.sysdiagrams" Width="1.5" PointX="7.75" PointY="6.875" />
+        <EntityTypeShape EntityType="NewTehModel.TypePartner_" Width="1.5" PointX="0.75" PointY="8" />
+        <AssociationConnector Association="NewTehModel.FK_Material__MaterialType_" />
+        <AssociationConnector Association="NewTehModel.FK_Product__Material_" />
+        <AssociationConnector Association="NewTehModel.FK_OfferedProducts_Partner_" />
+        <AssociationConnector Association="NewTehModel.FK_OfferedProducts_Product_" />
+        <AssociationConnector Association="NewTehModel.FK_Partner__TypePartner_" />
+        <AssociationConnector Association="NewTehModel.FK_PartnerProductsRequest__Partner_" />
+        <AssociationConnector Association="NewTehModel.FK_ProductsRequestComposition_PartnerProductsRequest_" />
+        <AssociationConnector Association="NewTehModel.FK_Product__ProductType_" />
+        <AssociationConnector Association="NewTehModel.FK_ProductsRequestComposition_Product_" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

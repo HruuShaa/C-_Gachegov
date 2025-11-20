@@ -1,0 +1,560 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="Хранилище GachSecret2Model" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Material$">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="nameMaterial" Type="nvarchar" MaxLength="100" />
+          <Property Name="TypeMaterial" Type="int" />
+          <Property Name="PriceMaterial" Type="float" />
+          <Property Name="CountOnWarehouse" Type="int" />
+          <Property Name="MinCount" Type="float" />
+          <Property Name="CountInPackage" Type="int" />
+          <Property Name="Unit" Type="nvarchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="MaterialType$">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TypeMaterial" Type="nvarchar" MaxLength="255" />
+          <Property Name="ProcentLoss" Type="float" />
+        </EntityType>
+        <EntityType Name="Product$">
+          <Key>
+            <PropertyRef Name="articul" />
+          </Key>
+          <Property Name="articul" Type="int" Nullable="false" />
+          <Property Name="nameProduct" Type="nvarchar" MaxLength="255" />
+          <Property Name="typeProduct" Type="int" />
+          <Property Name="minCostForPartner" Type="float" />
+        </EntityType>
+        <EntityType Name="ProductMaterial">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="material" Type="int" />
+          <Property Name="product" Type="int" />
+          <Property Name="count" Type="int" />
+        </EntityType>
+        <EntityType Name="ProductType$">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TypeProduct" Type="nvarchar" MaxLength="255" />
+          <Property Name="ProductTypeFactor" Type="int" />
+        </EntityType>
+        <EntityType Name="Sappler$">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="nameSappler" Type="nvarchar" MaxLength="255" />
+          <Property Name="typeSappler" Type="int" />
+          <Property Name="inn" Type="nvarchar" MaxLength="75" />
+          <Property Name="rate" Type="float" />
+          <Property Name="dateStartWork" Type="datetime" />
+        </EntityType>
+        <EntityType Name="SapplerMaterial$">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Material" Type="int" />
+          <Property Name="Sappler" Type="int" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="principal_id" Type="int" Nullable="false" />
+          <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="version" Type="int" />
+          <Property Name="definition" Type="varbinary(max)" />
+        </EntityType>
+        <EntityType Name="TypeSappler$">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="name" Type="nvarchar" MaxLength="100" />
+        </EntityType>
+        <Association Name="FK_Material$_MaterialType$">
+          <End Role="MaterialType$" Type="Self.MaterialType$" Multiplicity="0..1" />
+          <End Role="Material$" Type="Self.Material$" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MaterialType$">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Material$">
+              <PropertyRef Name="TypeMaterial" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Product$_ProductType$">
+          <End Role="ProductType$" Type="Self.ProductType$" Multiplicity="0..1" />
+          <End Role="Product$" Type="Self.Product$" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ProductType$">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Product$">
+              <PropertyRef Name="typeProduct" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ProductMaterial_Material$">
+          <End Role="Material$" Type="Self.Material$" Multiplicity="0..1" />
+          <End Role="ProductMaterial" Type="Self.ProductMaterial" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Material$">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="ProductMaterial">
+              <PropertyRef Name="material" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ProductMaterial_ProductType$">
+          <End Role="ProductType$" Type="Self.ProductType$" Multiplicity="0..1" />
+          <End Role="ProductMaterial" Type="Self.ProductMaterial" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ProductType$">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="ProductMaterial">
+              <PropertyRef Name="product" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Sappler$_TypeSappler$">
+          <End Role="TypeSappler$" Type="Self.TypeSappler$" Multiplicity="0..1" />
+          <End Role="Sappler$" Type="Self.Sappler$" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TypeSappler$">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Sappler$">
+              <PropertyRef Name="typeSappler" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SapplerMaterial$_Material$">
+          <End Role="Material$" Type="Self.Material$" Multiplicity="0..1" />
+          <End Role="SapplerMaterial$" Type="Self.SapplerMaterial$" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Material$">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="SapplerMaterial$">
+              <PropertyRef Name="Material" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SapplerMaterial$_Sappler$">
+          <End Role="Sappler$" Type="Self.Sappler$" Multiplicity="0..1" />
+          <End Role="SapplerMaterial$" Type="Self.SapplerMaterial$" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Sappler$">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="SapplerMaterial$">
+              <PropertyRef Name="Sappler" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="Хранилище GachSecret2ModelContainer">
+          <EntitySet Name="Material$" EntityType="Self.Material$" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="MaterialType$" EntityType="Self.MaterialType$" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Product$" EntityType="Self.Product$" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ProductMaterial" EntityType="Self.ProductMaterial" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ProductType$" EntityType="Self.ProductType$" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Sappler$" EntityType="Self.Sappler$" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="SapplerMaterial$" EntityType="Self.SapplerMaterial$" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TypeSappler$" EntityType="Self.TypeSappler$" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_Material$_MaterialType$" Association="Self.FK_Material$_MaterialType$">
+            <End Role="MaterialType$" EntitySet="MaterialType$" />
+            <End Role="Material$" EntitySet="Material$" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Product$_ProductType$" Association="Self.FK_Product$_ProductType$">
+            <End Role="ProductType$" EntitySet="ProductType$" />
+            <End Role="Product$" EntitySet="Product$" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ProductMaterial_Material$" Association="Self.FK_ProductMaterial_Material$">
+            <End Role="Material$" EntitySet="Material$" />
+            <End Role="ProductMaterial" EntitySet="ProductMaterial" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ProductMaterial_ProductType$" Association="Self.FK_ProductMaterial_ProductType$">
+            <End Role="ProductType$" EntitySet="ProductType$" />
+            <End Role="ProductMaterial" EntitySet="ProductMaterial" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Sappler$_TypeSappler$" Association="Self.FK_Sappler$_TypeSappler$">
+            <End Role="TypeSappler$" EntitySet="TypeSappler$" />
+            <End Role="Sappler$" EntitySet="Sappler$" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SapplerMaterial$_Material$" Association="Self.FK_SapplerMaterial$_Material$">
+            <End Role="Material$" EntitySet="Material$" />
+            <End Role="SapplerMaterial$" EntitySet="SapplerMaterial$" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SapplerMaterial$_Sappler$" Association="Self.FK_SapplerMaterial$_Sappler$">
+            <End Role="Sappler$" EntitySet="Sappler$" />
+            <End Role="SapplerMaterial$" EntitySet="SapplerMaterial$" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="GachSecret2Model" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Material_">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="nameMaterial" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="TypeMaterial" Type="Int32" />
+          <Property Name="PriceMaterial" Type="Double" />
+          <Property Name="CountOnWarehouse" Type="Int32" />
+          <Property Name="MinCount" Type="Double" />
+          <Property Name="CountInPackage" Type="Int32" />
+          <Property Name="Unit" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="MaterialType_" Relationship="Self.FK_Material__MaterialType_" FromRole="Material_" ToRole="MaterialType_" />
+          <NavigationProperty Name="ProductMaterials" Relationship="Self.FK_ProductMaterial_Material_" FromRole="Material_" ToRole="ProductMaterial" />
+          <NavigationProperty Name="SapplerMaterial_" Relationship="Self.FK_SapplerMaterial__Material_" FromRole="Material_" ToRole="SapplerMaterial_" />
+        </EntityType>
+        <EntityType Name="MaterialType_">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TypeMaterial" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="ProcentLoss" Type="Double" />
+          <NavigationProperty Name="Material_" Relationship="Self.FK_Material__MaterialType_" FromRole="MaterialType_" ToRole="Material_" />
+        </EntityType>
+        <EntityType Name="Product_">
+          <Key>
+            <PropertyRef Name="articul" />
+          </Key>
+          <Property Name="articul" Type="Int32" Nullable="false" />
+          <Property Name="nameProduct" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="typeProduct" Type="Int32" />
+          <Property Name="minCostForPartner" Type="Double" />
+          <NavigationProperty Name="ProductType_" Relationship="Self.FK_Product__ProductType_" FromRole="Product_" ToRole="ProductType_" />
+        </EntityType>
+        <EntityType Name="ProductMaterial">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="material" Type="Int32" />
+          <Property Name="product" Type="Int32" />
+          <Property Name="count" Type="Int32" />
+          <NavigationProperty Name="Material_" Relationship="Self.FK_ProductMaterial_Material_" FromRole="ProductMaterial" ToRole="Material_" />
+          <NavigationProperty Name="ProductType_" Relationship="Self.FK_ProductMaterial_ProductType_" FromRole="ProductMaterial" ToRole="ProductType_" />
+        </EntityType>
+        <EntityType Name="ProductType_">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TypeProduct" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="ProductTypeFactor" Type="Int32" />
+          <NavigationProperty Name="Product_" Relationship="Self.FK_Product__ProductType_" FromRole="ProductType_" ToRole="Product_" />
+          <NavigationProperty Name="ProductMaterials" Relationship="Self.FK_ProductMaterial_ProductType_" FromRole="ProductType_" ToRole="ProductMaterial" />
+        </EntityType>
+        <EntityType Name="Sappler_">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="nameSappler" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="typeSappler" Type="Int32" />
+          <Property Name="inn" Type="String" MaxLength="75" FixedLength="false" Unicode="true" />
+          <Property Name="rate" Type="Double" />
+          <Property Name="dateStartWork" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="TypeSappler_" Relationship="Self.FK_Sappler__TypeSappler_" FromRole="Sappler_" ToRole="TypeSappler_" />
+          <NavigationProperty Name="SapplerMaterial_" Relationship="Self.FK_SapplerMaterial__Sappler_" FromRole="Sappler_" ToRole="SapplerMaterial_" />
+        </EntityType>
+        <EntityType Name="SapplerMaterial_">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Material" Type="Int32" />
+          <Property Name="Sappler" Type="Int32" />
+          <NavigationProperty Name="Material_" Relationship="Self.FK_SapplerMaterial__Material_" FromRole="SapplerMaterial_" ToRole="Material_" />
+          <NavigationProperty Name="Sappler_" Relationship="Self.FK_SapplerMaterial__Sappler_" FromRole="SapplerMaterial_" ToRole="Sappler_" />
+        </EntityType>
+        <EntityType Name="sysdiagram">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="principal_id" Type="Int32" Nullable="false" />
+          <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="version" Type="Int32" />
+          <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
+        </EntityType>
+        <EntityType Name="TypeSappler_">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Sappler_" Relationship="Self.FK_Sappler__TypeSappler_" FromRole="TypeSappler_" ToRole="Sappler_" />
+        </EntityType>
+        <Association Name="FK_Material__MaterialType_">
+          <End Role="MaterialType_" Type="Self.MaterialType_" Multiplicity="0..1" />
+          <End Role="Material_" Type="Self.Material_" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MaterialType_">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Material_">
+              <PropertyRef Name="TypeMaterial" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ProductMaterial_Material_">
+          <End Role="Material_" Type="Self.Material_" Multiplicity="0..1" />
+          <End Role="ProductMaterial" Type="Self.ProductMaterial" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Material_">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="ProductMaterial">
+              <PropertyRef Name="material" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SapplerMaterial__Material_">
+          <End Role="Material_" Type="Self.Material_" Multiplicity="0..1" />
+          <End Role="SapplerMaterial_" Type="Self.SapplerMaterial_" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Material_">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="SapplerMaterial_">
+              <PropertyRef Name="Material" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Product__ProductType_">
+          <End Role="ProductType_" Type="Self.ProductType_" Multiplicity="0..1" />
+          <End Role="Product_" Type="Self.Product_" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ProductType_">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Product_">
+              <PropertyRef Name="typeProduct" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ProductMaterial_ProductType_">
+          <End Role="ProductType_" Type="Self.ProductType_" Multiplicity="0..1" />
+          <End Role="ProductMaterial" Type="Self.ProductMaterial" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ProductType_">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="ProductMaterial">
+              <PropertyRef Name="product" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Sappler__TypeSappler_">
+          <End Role="TypeSappler_" Type="Self.TypeSappler_" Multiplicity="0..1" />
+          <End Role="Sappler_" Type="Self.Sappler_" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TypeSappler_">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="Sappler_">
+              <PropertyRef Name="typeSappler" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SapplerMaterial__Sappler_">
+          <End Role="Sappler_" Type="Self.Sappler_" Multiplicity="0..1" />
+          <End Role="SapplerMaterial_" Type="Self.SapplerMaterial_" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Sappler_">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="SapplerMaterial_">
+              <PropertyRef Name="Sappler" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="GachSecretEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Material_" EntityType="Self.Material_" />
+          <EntitySet Name="MaterialType_" EntityType="Self.MaterialType_" />
+          <EntitySet Name="Product_" EntityType="Self.Product_" />
+          <EntitySet Name="ProductMaterials" EntityType="Self.ProductMaterial" />
+          <EntitySet Name="ProductType_" EntityType="Self.ProductType_" />
+          <EntitySet Name="Sappler_" EntityType="Self.Sappler_" />
+          <EntitySet Name="SapplerMaterial_" EntityType="Self.SapplerMaterial_" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagram" />
+          <EntitySet Name="TypeSappler_" EntityType="Self.TypeSappler_" />
+          <AssociationSet Name="FK_Material__MaterialType_" Association="Self.FK_Material__MaterialType_">
+            <End Role="MaterialType_" EntitySet="MaterialType_" />
+            <End Role="Material_" EntitySet="Material_" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ProductMaterial_Material_" Association="Self.FK_ProductMaterial_Material_">
+            <End Role="Material_" EntitySet="Material_" />
+            <End Role="ProductMaterial" EntitySet="ProductMaterials" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SapplerMaterial__Material_" Association="Self.FK_SapplerMaterial__Material_">
+            <End Role="Material_" EntitySet="Material_" />
+            <End Role="SapplerMaterial_" EntitySet="SapplerMaterial_" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Product__ProductType_" Association="Self.FK_Product__ProductType_">
+            <End Role="ProductType_" EntitySet="ProductType_" />
+            <End Role="Product_" EntitySet="Product_" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ProductMaterial_ProductType_" Association="Self.FK_ProductMaterial_ProductType_">
+            <End Role="ProductType_" EntitySet="ProductType_" />
+            <End Role="ProductMaterial" EntitySet="ProductMaterials" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Sappler__TypeSappler_" Association="Self.FK_Sappler__TypeSappler_">
+            <End Role="TypeSappler_" EntitySet="TypeSappler_" />
+            <End Role="Sappler_" EntitySet="Sappler_" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SapplerMaterial__Sappler_" Association="Self.FK_SapplerMaterial__Sappler_">
+            <End Role="Sappler_" EntitySet="Sappler_" />
+            <End Role="SapplerMaterial_" EntitySet="SapplerMaterial_" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="Хранилище GachSecret2ModelContainer" CdmEntityContainer="GachSecretEntities">
+          <EntitySetMapping Name="Material_">
+            <EntityTypeMapping TypeName="GachSecret2Model.Material_">
+              <MappingFragment StoreEntitySet="Material$">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="nameMaterial" ColumnName="nameMaterial" />
+                <ScalarProperty Name="TypeMaterial" ColumnName="TypeMaterial" />
+                <ScalarProperty Name="PriceMaterial" ColumnName="PriceMaterial" />
+                <ScalarProperty Name="CountOnWarehouse" ColumnName="CountOnWarehouse" />
+                <ScalarProperty Name="MinCount" ColumnName="MinCount" />
+                <ScalarProperty Name="CountInPackage" ColumnName="CountInPackage" />
+                <ScalarProperty Name="Unit" ColumnName="Unit" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MaterialType_">
+            <EntityTypeMapping TypeName="GachSecret2Model.MaterialType_">
+              <MappingFragment StoreEntitySet="MaterialType$">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="TypeMaterial" ColumnName="TypeMaterial" />
+                <ScalarProperty Name="ProcentLoss" ColumnName="ProcentLoss" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Product_">
+            <EntityTypeMapping TypeName="GachSecret2Model.Product_">
+              <MappingFragment StoreEntitySet="Product$">
+                <ScalarProperty Name="articul" ColumnName="articul" />
+                <ScalarProperty Name="nameProduct" ColumnName="nameProduct" />
+                <ScalarProperty Name="typeProduct" ColumnName="typeProduct" />
+                <ScalarProperty Name="minCostForPartner" ColumnName="minCostForPartner" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ProductMaterials">
+            <EntityTypeMapping TypeName="GachSecret2Model.ProductMaterial">
+              <MappingFragment StoreEntitySet="ProductMaterial">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="material" ColumnName="material" />
+                <ScalarProperty Name="product" ColumnName="product" />
+                <ScalarProperty Name="count" ColumnName="count" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ProductType_">
+            <EntityTypeMapping TypeName="GachSecret2Model.ProductType_">
+              <MappingFragment StoreEntitySet="ProductType$">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="TypeProduct" ColumnName="TypeProduct" />
+                <ScalarProperty Name="ProductTypeFactor" ColumnName="ProductTypeFactor" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Sappler_">
+            <EntityTypeMapping TypeName="GachSecret2Model.Sappler_">
+              <MappingFragment StoreEntitySet="Sappler$">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="nameSappler" ColumnName="nameSappler" />
+                <ScalarProperty Name="typeSappler" ColumnName="typeSappler" />
+                <ScalarProperty Name="inn" ColumnName="inn" />
+                <ScalarProperty Name="rate" ColumnName="rate" />
+                <ScalarProperty Name="dateStartWork" ColumnName="dateStartWork" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SapplerMaterial_">
+            <EntityTypeMapping TypeName="GachSecret2Model.SapplerMaterial_">
+              <MappingFragment StoreEntitySet="SapplerMaterial$">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="Material" ColumnName="Material" />
+                <ScalarProperty Name="Sappler" ColumnName="Sappler" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="sysdiagrams">
+            <EntityTypeMapping TypeName="GachSecret2Model.sysdiagram">
+              <MappingFragment StoreEntitySet="sysdiagrams">
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="principal_id" ColumnName="principal_id" />
+                <ScalarProperty Name="diagram_id" ColumnName="diagram_id" />
+                <ScalarProperty Name="version" ColumnName="version" />
+                <ScalarProperty Name="definition" ColumnName="definition" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TypeSappler_">
+            <EntityTypeMapping TypeName="GachSecret2Model.TypeSappler_">
+              <MappingFragment StoreEntitySet="TypeSappler$">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="name" ColumnName="name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Нет" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

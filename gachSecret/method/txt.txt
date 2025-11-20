@@ -1,0 +1,25 @@
+﻿ public int MethodRashet(int idTypeProduct, int idTypeMaterial, int requiredCount, int warehouseCount, double height, double width)
+        {
+            var productType = db.ProductType_.FirstOrDefault(x => x.id == idTypeProduct);
+            var materialType = db.MaterialType_.FirstOrDefault(x => x.id == idTypeMaterial);
+
+            if (productType == null || materialType == null)
+                return -1;
+
+            if (requiredCount <= 0 || height <= 0 || width <= 0 || warehouseCount < 0)
+                return -1;
+
+            int toProduce = requiredCount - warehouseCount;
+            if (toProduce <= 0)
+                return 0;
+
+            double materialPerUnit =
+                height * width * Convert.ToDouble(productType.defectRateProduct);
+
+            double wastePercent = Convert.ToDouble(materialType.defectRateMaterial);
+            double materialWithWaste = materialPerUnit * (1 + wastePercent / 100.0);
+
+            double total = materialWithWaste * toProduce;
+
+            return (int)Math.Ceiling(total);
+        }

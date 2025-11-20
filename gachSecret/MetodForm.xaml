@@ -1,0 +1,36 @@
+﻿<Window x:Class="gachSecret.MetodForm"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:gachSecret"
+        mc:Ignorable="d"
+        Icon="/images/NewTeh.png"
+        FontFamily="Comic Sans MS"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="ToolWindow"
+        Title="Новые технологии | Метод" Height="350" Width="300">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <Rectangle Height="58" Stroke="#FF546F94" VerticalAlignment="Top" Fill="#FFBBDCFA" Margin="0,0,-1,0"/>
+        <Image HorizontalAlignment="Left" Height="45" Margin="10,7,0,0" VerticalAlignment="Top" Width="49" Source="/images/NewTeh.png"/>
+        <ComboBox x:Name="productCB" HorizontalAlignment="Left" Margin="128,84,0,0" VerticalAlignment="Top" Width="120" FontFamily="Bahnschrift Light SemiCondensed"/>
+        <ComboBox x:Name="materialCB" HorizontalAlignment="Left" Margin="128,122,0,0" VerticalAlignment="Top" Width="120" FontFamily="Bahnschrift Light SemiCondensed"/>
+        <TextBox x:Name="countTB" HorizontalAlignment="Left" Margin="128,156,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="120" FontFamily="Bahnschrift Light SemiCondensed"/>
+        <TextBox x:Name="countwhTB" HorizontalAlignment="Left" Margin="128,184,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="120" FontFamily="Bahnschrift Light SemiCondensed"/>
+        <TextBox x:Name="heightTB" HorizontalAlignment="Left" Margin="128,212,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="120" FontFamily="Bahnschrift Light SemiCondensed"/>
+        <TextBox x:Name="widthTB" HorizontalAlignment="Left" Margin="128,243,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="120" FontFamily="Bahnschrift Light SemiCondensed"/>
+        <Label Content="Тип продукции" HorizontalAlignment="Left" Margin="38,82,0,0" VerticalAlignment="Top" FontFamily="Bahnschrift Light SemiCondensed"/>
+        <Label Content="Тип материала" HorizontalAlignment="Left" Margin="38,120,0,0" VerticalAlignment="Top" FontFamily="Bahnschrift Light SemiCondensed"/>
+        <Label Content="Требуемое количество" HorizontalAlignment="Left" Margin="3,152,0,0" VerticalAlignment="Top" FontFamily="Bahnschrift Light SemiCondensed" Width="110"/>
+        <Label Content="Количество на складе" HorizontalAlignment="Left" Margin="3,180,0,0" VerticalAlignment="Top" FontFamily="Bahnschrift Light SemiCondensed" Width="110"/>
+        <Label Content="Высота" HorizontalAlignment="Left" Margin="45,206,0,0" VerticalAlignment="Top" FontFamily="Bahnschrift Light SemiCondensed"/>
+        <Label Content="Ширина" HorizontalAlignment="Left" Margin="42,235,0,0" VerticalAlignment="Top" FontFamily="Bahnschrift Light SemiCondensed"/>
+        <Button Content="Расчёт" Margin="0,267,0,0" VerticalAlignment="Top" Height="27" BorderBrush="#FF546F94" Background="#FF0C4882" Foreground="White" HorizontalAlignment="Center" Width="128" Click="Button_Click_1" FontFamily="Bahnschrift Light SemiCondensed"/>
+        <Label Content="Метод" HorizontalAlignment="Left" Margin="59,10,0,0" VerticalAlignment="Top" FontSize="20"/>
+
+
+    </Grid>
+</Window>
